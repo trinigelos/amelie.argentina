@@ -1,3 +1,9 @@
+/* ---------- tipografías (alojadas en este sitio, sin Google Fonts) ---------- */
+@font-face{ font-family:'Archivo'; font-style:normal; font-weight:700; font-display:swap; src:url('fonts/archivo-latin-700-normal.woff2') format('woff2'); }
+@font-face{ font-family:'Archivo'; font-style:normal; font-weight:800; font-display:swap; src:url('fonts/archivo-latin-800-normal.woff2') format('woff2'); }
+@font-face{ font-family:'Jost'; font-style:normal; font-weight:300; font-display:swap; src:url('fonts/jost-latin-300-normal.woff2') format('woff2'); }
+@font-face{ font-family:'Jost'; font-style:normal; font-weight:500; font-display:swap; src:url('fonts/jost-latin-500-normal.woff2') format('woff2'); }
+
 :root{
   /* ---- sistema de marca amélie v1 ---- */
   --crema: #F7ECE2;
@@ -226,9 +232,13 @@ section.category{ padding: 50px 0; }
 }
 
 .card-grid{
-  display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
-  gap: 22px;
+  display:grid; grid-template-columns: repeat(auto-fit, minmax(290px,1fr));
+  gap: 26px;
 }
+/* filas de 2 cards (medialunas y alfajores): fotos grandes en escritorio, una debajo de otra en mobile */
+.card-grid.grid-2{ grid-template-columns: repeat(2, 1fr); }
+/* el catálogo usa un poco más de ancho para que las fotos respiren */
+main.wrap{ max-width: 1180px; }
 .pcard{
   background: var(--papel);
   border: 1px solid rgba(42,31,34,0.1);
@@ -240,9 +250,9 @@ section.category{ padding: 50px 0; }
 }
 .pcard.in-view{ opacity:1; transform:translateY(0); }
 .pcard:hover{ box-shadow: 0 14px 30px rgba(42,31,34,0.1); border-color: rgba(109,34,51,0.25); }
-.pcard-photo{ aspect-ratio: 4/3; overflow:hidden; background: var(--crema-oscuro); }
+.pcard-photo{ aspect-ratio: 5/4; overflow:hidden; background: var(--crema-oscuro); }
 .pcard-photo img{ width:100%; height:100%; object-fit:cover; transition: transform .5s ease; }
-.pcard:hover .pcard-photo img{ transform: scale(1.03); }
+.pcard:hover .pcard-photo img{ transform: scale(1.04); }
 .pcard-body{ padding: 20px 22px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
 .pcard-title{ font-family: var(--display); font-weight:700; font-size:1.25rem; margin:0; }
 .pcard-sub{ font-family: var(--mono); font-weight:500; font-size:0.65rem; letter-spacing:0.06em; color: var(--borgona); text-transform:uppercase; }
@@ -266,16 +276,16 @@ section.category{ padding: 50px 0; }
 /* featured card (medialunas) */
 .pcard-featured{
   grid-column: 1 / -1;
-  display:grid; grid-template-columns: 220px 1fr; gap:0;
+  display:grid; grid-template-columns: 1.1fr 1fr; gap:0;
   border-left: 3px solid var(--borgona);
 }
 .pcard-featured .pcard-photo{ aspect-ratio: auto; height:100%; }
 .pcard-featured .icon-wrap{
-  display:flex; align-items:center; justify-content:center; background:var(--crema-oscuro); height:100%; min-height:180px;
+  display:flex; align-items:center; justify-content:center; background:var(--crema-oscuro); height:100%; min-height:380px;
 }
 .pcard-featured .icon-wrap svg{ width:64px; height:64px; stroke: var(--borgona); fill:none; stroke-width:1; }
-.pcard-featured .pcard-body{ padding:26px 26px; }
-.pcard-featured .pcard-title{ font-size:1.5rem; }
+.pcard-featured .pcard-body{ padding:34px 34px; justify-content:center; }
+.pcard-featured .pcard-title{ font-size:1.75rem; }
 .priority-tag{
   font-family: var(--mono); font-weight:500; font-size:0.6rem; letter-spacing:0.1em; text-transform:uppercase;
   color: var(--borgona); border:1px solid var(--borgona); border-radius:999px;
@@ -418,10 +428,17 @@ footer p{ font-size:0.75rem; opacity:0.6; margin:0; font-family:var(--mono); fon
 
 @media (max-width: 760px){
   .envios-inner{ grid-template-columns: 1fr; }
+  .card-grid.grid-2{ grid-template-columns: 1fr; }
   .pcard-featured{ grid-template-columns: 1fr; }
-  .pcard-featured .icon-wrap{ min-height:120px; }
+  .pcard-featured .icon-wrap{ min-height:0; height:auto; }
+  .pcard-featured .pcard-photo{ aspect-ratio: 5/4; height:auto; }
+  .pcard-featured .pcard-body{ padding:22px 22px 24px; }
+  .pcard-featured .pcard-title{ font-size:1.45rem; }
 }
 @media (max-width: 640px){
+  .pcard-photo{ aspect-ratio: 1/1; }          /* en celular la foto ocupa todo el ancho y es cuadrada: más grande y más tentadora */
+  .pcard-featured .pcard-photo{ aspect-ratio: 1/1; }
+  .card-grid{ gap: 22px; }
   .matchday-grid{ grid-template-columns: 1fr; }
   .matchday-icon{ width:38px; height:38px; }
   .lang-switch{ display:none; }
@@ -597,4 +614,39 @@ footer p{ font-size:0.75rem; opacity:0.6; margin:0; font-family:var(--mono); fon
 @media (max-width: 700px){
   .about-grid{ grid-template-columns: 1fr; }
   .about-photo{ max-width:280px; margin:0 auto; }
+}
+
+
+/* ---------- alérgenos (modal de ingredientes) ---------- */
+.ing-modal p.ing-allergens{
+  font-size:0.82rem; font-weight:500; color: var(--borgona); margin:12px 0 0; line-height:1.55;
+  padding-top:12px; border-top:1px solid rgba(42,31,34,0.12); display:none;
+}
+
+/* ---------- nota legal bajo el catálogo ---------- */
+.legal-note{
+  max-width: 760px; margin: 0 auto; padding: 4px 24px 56px; text-align:center;
+  font-size:0.78rem; line-height:1.65; font-weight:300; opacity:0.7;
+}
+.legal-note a{ color: var(--borgona); }
+
+/* ---------- link legal del footer ---------- */
+footer .footer-legal a{ color: var(--papel); opacity:0.85; text-decoration: underline; text-underline-offset:3px; }
+footer .footer-legal a:hover{ opacity:1; }
+
+/* ---------- páginas legales ---------- */
+.content-inner ul{ margin: 0 0 18px; padding-left: 20px; opacity:0.85; font-weight:300; font-size:1.02rem; }
+.content-inner li{ margin-bottom: 8px; }
+.content-inner a{ color: var(--borgona); }
+.legal-data{
+  background: var(--papel); border:1px solid rgba(42,31,34,0.1); border-radius:10px;
+  padding: 22px 26px; margin: 0 0 26px; display:grid; grid-template-columns: 170px 1fr; gap: 10px 18px;
+}
+.legal-data dt{ font-family: var(--mono); font-weight:500; font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; color: var(--borgona); padding-top:4px; }
+.legal-data dd{ margin:0; font-size:0.95rem; }
+.todo{ background: var(--rosa-viejo); padding: 1px 6px; border-radius:3px; }
+.legal-updated{ font-size:0.82rem !important; opacity:0.6 !important; margin-top: 36px !important; }
+@media (max-width: 560px){
+  .legal-data{ grid-template-columns: 1fr; gap: 2px 0; }
+  .legal-data dd{ margin-bottom: 10px; }
 }

@@ -5,9 +5,11 @@ function waLink(message){
   return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-function addToCart(id, name, price, btn){
-  if(!cart[id]) cart[id] = { name, price, qty: 0 };
-  cart[id].qty += 1;
+function addToCart(id, name, price, btn, min){
+  const minimo = min || 1;
+  // La primera vez que se agrega un producto con mínimo, entra directo con esa cantidad (ej: facturas = 3)
+  if(!cart[id]) cart[id] = { name, price, qty: 0, min: minimo };
+  cart[id].qty += (cart[id].qty === 0 ? minimo : 1);
   renderCart();
   if(btn){
     btn.classList.add('added');
@@ -18,8 +20,10 @@ function addToCart(id, name, price, btn){
 
 function changeQty(id, delta){
   if(!cart[id]) return;
-  cart[id].qty += delta;
-  if(cart[id].qty <= 0) delete cart[id];
+  const next = cart[id].qty + delta;
+  // Si baja del mínimo del producto, se saca del pedido
+  if(next < (cart[id].min || 1)) delete cart[id];
+  else cart[id].qty = next;
   renderCart();
 }
 
@@ -41,7 +45,7 @@ function cartTotal(){
   return Object.values(cart).reduce((sum, it)=> sum + it.qty * it.price, 0);
 }
 function money(n){
-  return `€${n.toFixed(2).replace('.00','')}`;
+  return `€${n.toFixed(2).replace('.00','').replace('.',',')}`;
 }
 
 function updateDateMin(){
@@ -64,7 +68,7 @@ function renderCart(){
       <div class="cart-item">
         <div>
           <div class="cart-item-name">${it.name}</div>
-          <div class="cart-item-price">€${it.price} × ${it.qty} = ${money(it.price*it.qty)}</div>
+          <div class="cart-item-price">${money(it.price)} × ${it.qty} = ${money(it.price*it.qty)}</div>
         </div>
         <div class="qty-controls">
           <button onclick="changeQty('${id}', -1)" aria-label="menos">−</button>
@@ -192,7 +196,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
   document.querySelectorAll('[data-add]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
-      addToCart(btn.dataset.id, btn.dataset.name, parseFloat(btn.dataset.price), btn);
+      addToCart(btn.dataset.id, btn.dataset.name, parseFloat(btn.dataset.price), btn, parseInt(btn.dataset.min, 10) || 1);
     });
   });
 

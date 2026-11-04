@@ -10,9 +10,6 @@
 <link rel="alternate" hreflang="it" href="https://www.amelie-argentina.com/it.html">
 <link rel="alternate" hreflang="x-default" href="https://www.amelie-argentina.com/">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Jost:wght@300;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -145,31 +142,65 @@
   <!-- MEDIALUNAS — primero, con más prioridad -->
   
   <section class="category" id="medialunas">
-         <div class="cat-head">
+    <div class="cat-head">
       <p class="eyebrow">Recién horneadas · a pedido</p>
-      <h3>Medialunas de Manteca</h3>
+      <h3>Medialunas y facturas</h3>
     </div>
-    <div class="card-grid">
+    <div class="card-grid grid-2">
+
+      <!-- Principal: medialuna de manteca -->
       <article class="pcard-featured pcard">
         <div class="icon-wrap">
-       <div class="pcard-photo"><img src="img/medialunas.jpeg" alt="medialuna"></div>
+          <div class="pcard-photo"><img src="img/medialunas.jpeg" alt="Medialunas de manteca"></div>
         </div>
         <div class="pcard-body">
-          <span class="priority-tag">Se piden con anticipación</span>
-          <p class="pcard-sub">Docena · mínimo 6 unidades · mínimo 3 días de anticipación</p>
+          <p class="pcard-sub">Docena · mínimo 6 unidades</p>
           <div class="title-row">
             <h4 class="pcard-title">Medialunas de Manteca</h4>
-            <button class="info-btn" data-ing-title="Medialunas de Manteca" data-ing-text="Huevo, azúcar, miel, harina, levadura fresca, manteca, sal y leche.">i</button>
+            <button class="info-btn" data-ing-title="Medialunas de Manteca" data-ing-text="Huevo, azúcar, miel, harina, levadura fresca, manteca, sal y leche." data-ing-allergens="Alérgenos: gluten (trigo), huevo y leche.">i</button>
           </div>
-          <p class="pcard-desc">Medialunas de manteca, ícono del desayuno argentino. Se preparan siempre a pedido, así llegan recién horneadas.</p>
+          <p class="pcard-desc">Medialunas de manteca. Se preparan siempre a pedido, así llegan recién horneadas.</p>
           <div class="pcard-foot">
             <span class="price">€15 / doc.</span>
             <button class="add-btn" data-add data-id="medialunas" data-name="Medialunas de Manteca (docena)" data-price="15">+ Agregar</button>
           </div>
-                             <a class="stock-link" href="#" target="_blank" rel="noopener" data-wa-stock data-stock-msg="Hola! ¿Tenés stock de medialunas para hoy?">¿Hay stock para hoy? Consultá por WhatsApp →</a>
-
+          <a class="stock-link" href="#" target="_blank" rel="noopener" data-wa-stock data-stock-msg="Hola! ¿Tenés stock de medialunas para hoy?">¿Hay stock para hoy? Consultá por WhatsApp →</a>
         </div>
       </article>
+
+      <!-- Segunda fila: factura con crema + medialuna con dulce de leche -->
+      <article class="pcard">
+        <div class="pcard-photo"><img src="img/Facturacrema.png" alt="Factura con crema pastelera"></div>
+        <div class="pcard-body">
+          <p class="pcard-sub">Unidad · mínimo 3 unidades</p>
+          <div class="title-row">
+            <h4 class="pcard-title">Factura con crema pastelera</h4>
+            <button class="info-btn" data-ing-title="Factura con crema pastelera" data-ing-text="Huevo, azúcar, miel, harina, levadura fresca, manteca, sal, leche, almidón de maíz y esencia de vainilla." data-ing-allergens="Alérgenos: gluten (trigo), huevo y leche.">i</button>
+          </div>
+          <p class="pcard-desc">Masa de manteca suave y dorada, con crema pastelera casera en el centro. Ideal para la merienda.</p>
+          <div class="pcard-foot">
+            <span class="price">€1,75 / unidad</span>
+            <button class="add-btn" data-add data-id="factura-crema" data-name="Factura con crema pastelera" data-price="1.75" data-min="3">+ Agregar</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pcard-photo"><img src="img/medialunas.jpeg" alt="Medialuna con dulce de leche"></div>
+        <div class="pcard-body">
+          <p class="pcard-sub">Unidad · sin mínimo</p>
+          <div class="title-row">
+            <h4 class="pcard-title">Medialuna con dulce de leche</h4>
+            <button class="info-btn" data-ing-title="Medialuna con dulce de leche" data-ing-text="Huevo, azúcar, miel, harina, levadura fresca, manteca, sal, leche y dulce de leche." data-ing-allergens="Alérgenos: gluten (trigo), huevo y leche.">i</button>
+          </div>
+          <p class="pcard-desc">Nuestra medialuna de manteca rellena de dulce de leche.</p>
+          <div class="pcard-foot">
+            <span class="price">€1,75 / unidad</span>
+            <button class="add-btn" data-add data-id="medialuna-ddl" data-name="Medialuna con dulce de leche" data-price="1.75">+ Agregar</button>
+          </div>
+        </div>
+      </article>
+
     </div>
   </section>
 
@@ -191,7 +222,7 @@
         <p class="pcard-sub">400 gr</p>
         <div class="title-row">
           <h4 class="pcard-title">Helado de Dulce de Leche</h4>
-          <button class="info-btn" data-ing-title="Helado de Dulce de Leche" data-ing-text="Crema de leche, azúcar, leche, sal y dulce de leche casero (leche, azúcar y bicarbonato de sodio). Sin aditivos.">i</button>
+          <button class="info-btn" data-ing-title="Helado de Dulce de Leche" data-ing-text="Crema de leche, azúcar, leche, sal y dulce de leche casero (leche, azúcar y bicarbonato de sodio). Sin aditivos." data-ing-allergens="Alérgenos: leche.">i</button>
         </div>
         <p class="pcard-desc">Cremoso, casero y sin aditivos. Súper rico y fresco para estos días de calor.</p>
         <div class="pcard-foot">
@@ -212,31 +243,16 @@
       <h3>Alfajores</h3>
     </div>
         <a class="stock-link" href="#" target="_blank" rel="noopener" data-wa-stock data-stock-msg="Hola! ¿Tenés stock de alfajores para hoy?">¿Hay stock para hoy? Consultá por WhatsApp →</a>
-    <div class="card-grid">
+    <div class="card-grid grid-2">
 
-      <article class="pcard">
-        <div class="pcard-photo"><img src="img/alfajormardel.jpg" alt="Alfajor Mardel"></div>
-        <div class="pcard-body">
-          <p class="pcard-sub">10 pz</p>
-          <div class="title-row">
-            <h4 class="pcard-title">Alfajor Mardel</h4>
-            <button class="info-btn" data-ing-title="Alfajor Mardel" data-ing-text="Azúcar, harina, almidón de maíz, huevos, sal, bicarbonato de sodio, manteca, miel, cacao, dulce de leche, chocolate semi amargo y ralladura de naranja.">i</button>
-          </div>
-          <p class="pcard-desc">Tapas de cacao rellenas de dulce de leche, bañadas en chocolate amargo. El sabor auténtico de Mar del Plata.</p>
-          <div class="pcard-foot">
-            <span class="price">€10</span>
-            <button class="add-btn" data-add data-id="alfajor-mardel" data-name="Alfajor Mardel (10 pz)" data-price="10">+ Agregar</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="pcard">
+      <!-- Fila 1 -->
+<article class="pcard">
         <div class="pcard-photo"><img src="img/alfajorcitosmaicena.jpeg" alt="Alfajor de Maicena"></div>
         <div class="pcard-body">
           <p class="pcard-sub">12 pz</p>
           <div class="title-row">
             <h4 class="pcard-title">Alfajor de Maicena</h4>
-            <button class="info-btn" data-ing-title="Alfajor de Maicena" data-ing-text="Azúcar, harina, almidón de maíz, huevos, manteca, dulce de leche, coco rallado y ralladura de limón.">i</button>
+            <button class="info-btn" data-ing-title="Alfajor de Maicena" data-ing-text="Azúcar, harina, almidón de maíz, huevos, manteca, dulce de leche, coco rallado y ralladura de limón." data-ing-allergens="Alérgenos: gluten (trigo), huevo y leche.">i</button>
           </div>
           <p class="pcard-desc">Delicadas tapitas de maicena, rellenas de dulce de leche y rebozadas en coco. El más amado de Argentina.</p>
           <div class="pcard-foot">
@@ -246,18 +262,51 @@
         </div>
       </article>
 
-      <article class="pcard">
+<article class="pcard">
+        <div class="pcard-photo"><img src="img/alfajormardel.jpg" alt="Alfajor Mardel"></div>
+        <div class="pcard-body">
+          <p class="pcard-sub">10 pz</p>
+          <div class="title-row">
+            <h4 class="pcard-title">Alfajor Mardel</h4>
+            <button class="info-btn" data-ing-title="Alfajor Mardel" data-ing-text="Azúcar, harina, almidón de maíz, huevos, sal, bicarbonato de sodio, manteca, miel, cacao, dulce de leche, chocolate semi amargo y ralladura de naranja." data-ing-allergens="Alérgenos: gluten (trigo), huevo y leche.">i</button>
+          </div>
+          <p class="pcard-desc">Tapas de cacao rellenas de dulce de leche, bañadas en chocolate amargo. El sabor auténtico de Mar del Plata.</p>
+          <div class="pcard-foot">
+            <span class="price">€10</span>
+            <button class="add-btn" data-add data-id="alfajor-mardel" data-name="Alfajor Mardel (10 pz)" data-price="10">+ Agregar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Fila 2 -->
+<article class="pcard">
         <div class="pcard-photo"><img src="img/alfajorbrownie.jpeg" alt="Alfajor Brownie"></div>
         <div class="pcard-body">
           <p class="pcard-sub">5 pz</p>
           <div class="title-row">
             <h4 class="pcard-title">Alfajor Brownie</h4>
-            <button class="info-btn" data-ing-title="Alfajor Brownie" data-ing-text="Harina, manteca, chocolate amargo, azúcar, huevos y dulce de leche.">i</button>
+            <button class="info-btn" data-ing-title="Alfajor Brownie" data-ing-text="Harina, manteca, chocolate amargo, azúcar, huevos y dulce de leche." data-ing-allergens="Alérgenos: gluten (trigo), huevo y leche.">i</button>
           </div>
           <p class="pcard-desc">Base de brownie de chocolate amargo, rellenos de dulce de leche y bañados en chocolate. Grandes, intensos, irresistibles.</p>
           <div class="pcard-foot">
             <span class="price">€10</span>
             <button class="add-btn" data-add data-id="alfajor-brownie" data-name="Alfajor Brownie (5 pz)" data-price="10">+ Agregar</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pcard-photo"><img src="img/Brownieblanco.png" alt="Alfajor Brownie Blanco"></div>
+        <div class="pcard-body">
+          <p class="pcard-sub">5 pz</p>
+          <div class="title-row">
+            <h4 class="pcard-title">Alfajor Brownie Blanco</h4>
+            <button class="info-btn" data-ing-title="Alfajor Brownie Blanco" data-ing-text="Harina, manteca, chocolate amargo, azúcar, huevos, dulce de leche y chocolate blanco (azúcar, grasas vegetales de palma, palmiste y coco, leche descremada en polvo, emulsionante: lecitina de soja y aromas)." data-ing-allergens="Alérgenos: gluten (trigo), huevo, leche y soja.">i</button>
+          </div>
+          <p class="pcard-desc">Base de brownie de chocolate, rellenos de dulce de leche y bañados en chocolate blanco con vetas de chocolate amargo.</p>
+          <div class="pcard-foot">
+            <span class="price">€10</span>
+            <button class="add-btn" data-add data-id="alfajor-brownie-blanco" data-name="Alfajor Brownie Blanco (5 pz)" data-price="10">+ Agregar</button>
           </div>
         </div>
       </article>
@@ -281,12 +330,12 @@
           <p class="pcard-sub">ø 22 cm · 8–10 pers.</p>
           <div class="title-row">
             <h4 class="pcard-title">Signature</h4>
-            <button class="info-btn" data-ing-title="Lemon Pie Signature" data-ing-text="Harina, manteca, azúcar, huevos y limón.">i</button>
+            <button class="info-btn" data-ing-title="Lemon Pie Signature" data-ing-text="Harina, manteca, azúcar, huevos y limón." data-ing-allergens="Alérgenos: gluten (trigo), huevo y leche.">i</button>
           </div>
           <p class="pcard-desc">Base de masa sablée, crema de limón fresca y merengue italiano</p>
           <div class="pcard-foot">
             <span class="price">€32</span>
-            <button class="add-btn" data-add data-id="lemonpie-signature" data-name="Lemon Pie Signature (ø22cm)" data-price="30">+ Agregar</button>
+            <button class="add-btn" data-add data-id="lemonpie-signature" data-name="Lemon Pie Signature (ø22cm)" data-price="32">+ Agregar</button>
           </div>
         </div>
       </article>
@@ -297,12 +346,12 @@
           <p class="pcard-sub">7 pz · ø 9 cm</p>
           <div class="title-row">
             <h4 class="pcard-title">Petit</h4>
-            <button class="info-btn" data-ing-title="Lemon Pie Petit" data-ing-text="Harina, manteca, azúcar, huevos y limón.">i</button>
+            <button class="info-btn" data-ing-title="Lemon Pie Petit" data-ing-text="Harina, manteca, azúcar, huevos y limón." data-ing-allergens="Alérgenos: gluten (trigo), huevo y leche.">i</button>
           </div>
           <p class="pcard-desc">Siete tartitas individuales, misma receta en formato personal. Perfectas para regalar.</p>
           <div class="pcard-foot">
             <span class="price">€32</span>
-            <button class="add-btn" data-add data-id="lemonpie-petit" data-name="Lemon Pie Petit (7 pz)" data-price="30">+ Agregar</button>
+            <button class="add-btn" data-add data-id="lemonpie-petit" data-name="Lemon Pie Petit (7 pz)" data-price="32">+ Agregar</button>
           </div>
         </div>
       </article>
@@ -313,7 +362,7 @@
           <p class="pcard-sub">10 pz · ø 6 cm</p>
           <div class="title-row">
             <h4 class="pcard-title">Bite</h4>
-            <button class="info-btn" data-ing-title="Lemon Pie Bite" data-ing-text="Harina, manteca, azúcar, huevos y limón.">i</button>
+            <button class="info-btn" data-ing-title="Lemon Pie Bite" data-ing-text="Harina, manteca, azúcar, huevos y limón." data-ing-allergens="Alérgenos: gluten (trigo), huevo y leche.">i</button>
           </div>
           <p class="pcard-desc">Diez bocados mignon, ideales para buffet, aperitivos o mesas de celebración.</p>
           <div class="pcard-foot">
@@ -342,7 +391,7 @@
           <p class="pcard-sub">ø 22 cm · sin gluten a pedido</p>
           <div class="title-row">
             <h4 class="pcard-title">Signature</h4>
-            <button class="info-btn" data-ing-title="Marquise Signature" data-ing-text="Harina, manteca, chocolate amargo, azúcar, huevos, dulce de leche y crema. A pedido, sin TACC.">i</button>
+            <button class="info-btn" data-ing-title="Marquise Signature" data-ing-text="Harina, manteca, chocolate amargo, azúcar, huevos, dulce de leche y crema. A pedido, sin TACC." data-ing-allergens="Alérgenos: gluten (trigo), huevo y leche. La versión sin TACC se prepara sin ingredientes con gluten, pero en una cocina donde se manipula harina de trigo: pueden quedar trazas.">i</button>
           </div>
           <p class="pcard-desc">Torta de chocolate amargo con dulce de leche y crema chantilly</p>
           <div class="pcard-foot">
@@ -358,7 +407,7 @@
     <p class="pcard-sub">ø 27 cm · para compartir</p>
     <div class="title-row">
       <h4 class="pcard-title">Marquisite XL</h4>
-      <button class="info-btn" data-ing-title="Marquisite XL" data-ing-text="Harina, manteca, chocolate amargo, azúcar, huevos, dulce de leche y crema. A pedido, sin TACC.">i</button>
+      <button class="info-btn" data-ing-title="Marquisite XL" data-ing-text="Harina, manteca, chocolate amargo, azúcar, huevos, dulce de leche y crema. A pedido, sin TACC." data-ing-allergens="Alérgenos: gluten (trigo), huevo y leche. La versión sin TACC se prepara sin ingredientes con gluten, pero en una cocina donde se manipula harina de trigo: pueden quedar trazas.">i</button>
     </div>
     <p class="pcard-desc">Los mismos ingredientes de siempre, en versión XL. Más torta, más dulce de leche, más chocolate.</p>
     <div class="pcard-foot">
@@ -373,7 +422,7 @@
           <p class="pcard-sub">12 pz · ø 4.5 cm</p>
           <div class="title-row">
             <h4 class="pcard-title">Bite</h4>
-            <button class="info-btn" data-ing-title="Marquise Bite" data-ing-text="Harina, manteca, chocolate amargo, azúcar, huevos, dulce de leche y crema. A pedido, sin TACC.">i</button>
+            <button class="info-btn" data-ing-title="Marquise Bite" data-ing-text="Harina, manteca, chocolate amargo, azúcar, huevos, dulce de leche y crema. A pedido, sin TACC." data-ing-allergens="Alérgenos: gluten (trigo), huevo y leche. La versión sin TACC se prepara sin ingredientes con gluten, pero en una cocina donde se manipula harina de trigo: pueden quedar trazas.">i</button>
           </div>
           <p class="pcard-desc">Doce mini marquise individuales, la misma intensidad de chocolate en formato mignon.</p>
           <div class="pcard-foot">
@@ -402,12 +451,12 @@
           <p class="pcard-sub">ø 22 cm</p>
           <div class="title-row">
             <h4 class="pcard-title">Carrot Cake</h4>
-            <button class="info-btn" data-ing-title="Carrot Cake" data-ing-text="Huevos, azúcar, harina, nuez, manteca y queso crema.">i</button>
+            <button class="info-btn" data-ing-title="Carrot Cake" data-ing-text="Huevos, azúcar, harina, nuez, manteca y queso crema." data-ing-allergens="Alérgenos: gluten (trigo), huevo, leche y frutos secos (nuez).">i</button>
           </div>
           <p class="pcard-desc">Torta de zanahoria húmeda con canela y nueces, cubierta de frosting de queso crema.</p>
           <div class="pcard-foot">
             <span class="price">€32</span>
-            <button class="add-btn" data-add data-id="carrot-cake" data-name="Carrot Cake (ø22cm)" data-price="30">+ Agregar</button>
+            <button class="add-btn" data-add data-id="carrot-cake" data-name="Carrot Cake (ø22cm)" data-price="32">+ Agregar</button>
           </div>
         </div>
       </article>
@@ -418,12 +467,12 @@
           <p class="pcard-sub">ø 22 cm · sin gluten</p>
           <div class="title-row">
             <h4 class="pcard-title">Torta de Nuez</h4>
-            <button class="info-btn" data-ing-title="Torta de Nuez" data-ing-text="Huevos, azúcar, nuez, dulce de leche y crema. Sin gluten.">i</button>
+            <button class="info-btn" data-ing-title="Torta de Nuez" data-ing-text="Huevos, azúcar, nuez, dulce de leche y crema. Sin gluten." data-ing-allergens="Alérgenos: huevo, leche y frutos secos (nuez). Sin ingredientes con gluten, pero se elabora en una cocina donde se manipula harina de trigo: pueden quedar trazas.">i</button>
           </div>
           <p class="pcard-desc">Bizcochuelo de nueces con dulce de leche, crema y nueces</p>
           <div class="pcard-foot">
             <span class="price">€33</span>
-            <button class="add-btn" data-add data-id="torta-nuez" data-name="Torta de Nuez (ø22cm)" data-price="30">+ Agregar</button>
+            <button class="add-btn" data-add data-id="torta-nuez" data-name="Torta de Nuez (ø22cm)" data-price="33">+ Agregar</button>
           </div>
         </div>
       </article>
@@ -433,18 +482,19 @@
 
 </main>
 
+<p class="legal-note">Precios finales en euros. Todo se prepara a mano y por encargo; la disponibilidad se confirma al coordinar el pedido. Las fotos son ilustrativas. Cocinamos en un espacio donde se manipulan gluten, huevo, leche, frutos secos y otros alérgenos, por lo que pueden quedar trazas: si tenés alergias o intolerancias, avisanos antes de pedir. Más información en <a href="legal.html">aviso legal y privacidad</a>.</p>
+
 <section class="envios">
   <div class="wrap envios-inner">
     <div>
       <p class="eyebrow">Zona de entrega</p>
-      <h2>Entregamos en Reggio Emilia, Parma y alrededores</h2>
-      <p>Retirás en persona en Reggio Emilia, o coordinamos el envío a tu domicilio en Reggio Emilia, y organizamos para Parma y zonas cercanas.</p>
+      <h2>Entregamos en Reggio Emilia, Parma, Viadana y alrededores</h2>
+      <p>Retirás en persona en Reggio Emilia, o coordinamos el envío a tu domicilio en Reggio Emilia, y organizamos entregas en Parma, Viadana y zonas cercanas.</p>
     </div>
     <div class="envios-chips">
-      <div class="echip"><span class="k">Zona</span><span class="v">Reggio Emilia · Parma · alrededores</span></div>
+      <div class="echip"><span class="k">Zona</span><span class="v">Reggio Emilia · Parma · Viadana · alrededores</span></div>
       <div class="echip"><span class="k">Pago</span><span class="v">Efectivo o transferencia</span></div>
       <div class="echip"><span class="k">Tortas y alfajores</span><span class="v">Mínimo 2 días</span></div>
-      <div class="echip"><span class="k">Medialunas</span><span class="v">Mínimo 3 días</span></div>
     </div>
   </div>
 </section>
@@ -479,6 +529,7 @@
       <a class="btn btn-light" id="ig-link-footer" target="_blank" rel="noopener" href="#">Instagram</a>
     </div>
     <p>Hecho a mano · por encargo</p>
+    <p class="footer-legal"><a href="legal.html">Aviso legal y privacidad</a></p>
   </div>
 </footer>
 
@@ -488,6 +539,7 @@
   <p class="ing-eyebrow">Ingredientes</p>
   <h4 id="ing-title"></h4>
   <p class="ing-text" id="ing-text"></p>
+  <p class="ing-allergens" id="ing-allergens"></p>
 </div>
 
 <div class="ing-overlay" id="field-error-overlay-2"></div>
