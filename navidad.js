@@ -55,7 +55,7 @@
       ready:'¡Caja completa! Lista para regalar.',
       empty:'Tocá + para meter alfajores en la caja. Si te arrepentís, tocá el alfajor en la caja y sale.',
       progress:(a,b)=>`${a} de ${b} alfajores`, seeBox:'Ver caja', band:'Feliz Navidad',
-      allergy:'<b>Alergias:</b> todos nuestros alfajores pueden contener trazas de maní, coco y nueces. Si tenés alguna alergia, por favor avisanos en el mensaje del pedido.'
+      allergy:'<b>Alergias:</b> todos los alfajores de esta caja pueden contener trazas de maní, coco, nuez y frutos rojos. Si tenés alguna alergia, por favor avisanos en el mensaje del pedido.'
     },
     it: {
       boxTitle:'Scatola di Natale', boxSub:`${BOX.slots} alfajores a scelta`,
@@ -67,7 +67,7 @@
       ready:'Scatola completa! Pronta da regalare.',
       empty:'Tocca + per mettere gli alfajores nella scatola. Se cambi idea, tocca l\'alfajor nella scatola e lo togli.',
       progress:(a,b)=>`${a} di ${b} alfajores`, seeBox:'Vedi scatola', band:'Buon Natale',
-      allergy:'<b>Allergie:</b> tutti i nostri alfajores possono contenere tracce di arachidi, cocco e noci. Se hai allergie, per favore indicalo nel messaggio dell\'ordine.'
+      allergy:'<b>Allergie:</b> tutti gli alfajores di questa scatola possono contenere tracce di arachidi, cocco, noci e frutti rossi. Se hai allergie, per favore indicalo nel messaggio dell\'ordine.'
     }
   }[L];
 
