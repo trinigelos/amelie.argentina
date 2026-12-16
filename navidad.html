@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>amélie — Armá tu caja de Navidad</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Caja de Navidad de amélie: 7 alfajores argentinos artesanales a elección por €20, en una caja verde lista para regalar. Reggio Emilia, Parma y alrededores.">
+<link rel="canonical" href="https://www.amelie-argentina.com/navidad.html">
+<link rel="alternate" hreflang="es" href="https://www.amelie-argentina.com/navidad.html">
+<link rel="alternate" hreflang="it" href="https://www.amelie-argentina.com/natale.html">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="navidad.css">
+</head>
+<body>
+<script>
+  const CONFIG = {
+      whatsappNumber: "393509228970", // tu número con código de país, SIN + y sin espacios (ej: Italia = 39)
+    instagramUrl: "https://www.instagram.com/amelie.argentina.a/",
+    formspreeEndpoint: "https://formspree.io/f/XXXXXXXX" // pegá acá tu link de Formspree para recibir los emails (ver README punto 4)
+  };
+  const STRINGS = {
+    addBtn: "+ Agregar",
+    added: "Agregado ✓",
+    empty: "Tu pedido está vacío.",
+    waIntro: "¡Hola! Quiero hacer este pedido:",
+    waTotal: "Total",
+    waGeneric: "¡Hola! Quisiera hacer un pedido.",
+    waMatch: "¡Hola! Quiero reservar para el próximo día de partido de Valorugby.",
+    waClient: "Nombre",
+    waDate: "Fecha",
+    waModeLabel: "Modalidad",
+    waAddress: "Dirección/zona",
+    waMessage: "Mensaje",
+    modeRetiroRE: "Retiro en Reggio Emilia",
+    modeRetiroPR: "Retiro en Estación de Trenes Parma",
+    modeEnvio: "Consulto envío a domicilio",
+    errorRequired: "Completá tu nombre y la fecha para continuar.",
+    errorPopupTitle: "faltan completar datos",
+    errorPopupIntro: "Antes de enviar el pedido, completá:",
+    errorNombre: "Nombre",
+    errorFecha: "Fecha de retiro o entrega"
+  };
+</script>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="index.html" class="brand">amélie</a>
+    <div class="top-mid">
+      <div class="nav-menu-wrap">
+        <button class="nav-menu-btn" id="nav-menu-btn">Menú</button>
+        <nav class="nav-menu-panel" id="nav-menu-panel">
+          <a href="index.html#top">Inicio</a>
+          <a href="navidad.html">Caja de Navidad</a>
+          <a href="nosotros.html">Nosotros</a>
+          <a href="contacto.html">Contacto</a>
+        </nav>
+      </div>
+      <div class="lang-switch">
+        <a href="navidad.html" class="active">ES</a>
+        <span class="sep">/</span>
+        <a href="natale.html">IT</a>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="icon-link" id="ig-link" href="#" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+      </a>
+      <a class="icon-link" id="wa-link-top" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M3 21l1.5-4.5A8 8 0 1 1 8.5 20L3 21z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+
+<section class="xmas-hero" id="top">
+  <div class="xmas-hero-snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Edición limitada · Navidad</p>
+    <h1>armá tu caja de navidad</h1>
+    <p class="xmas-hero-lead">Siete alfajores, una caja verde y toda la Navidad adentro. Elegí tus sabores preferidos (o dejá que te sorprendamos) y regalá un pedacito de Argentina hecho a mano en Reggio Emilia.</p>
+    <div class="xmas-chips">
+      <span class="xmas-chip">7 alfajores a elección</span>
+      <span class="xmas-chip">€20 la caja</span>
+      <span class="xmas-chip">Lista para regalar</span>
+    </div>
+    <a class="btn btn-light" href="#armar">Empezar a armar ↓</a>
+  </div>
+</section>
+
+<section class="xmas" id="armar">
+  <div class="wrap">
+    <div class="xmas-grid" id="xmas-builder"></div>
+  </div>
+</section>
+
+<section class="xmas-how">
+  <div class="wrap">
+    <h2>cómo funciona</h2>
+    <div class="xmas-how-steps">
+      <div><p class="num">01</p><h4>Llená la caja</h4><p>Elegí hasta 7 alfajores, combinalos como quieras o tocá "Sorprendeme".</p></div>
+      <div><p class="num">02</p><h4>Enviá el pedido</h4><p>Agregá la caja a tu pedido y mandalo por WhatsApp con un clic.</p></div>
+      <div><p class="num">03</p><h4>A regalar</h4><p>Coordinamos el día de retiro o entrega y te la damos lista, en su caja verde de Navidad.</p></div>
+    </div>
+  </div>
+</section>
+
+<a id="wa-link-match" href="#" hidden></a>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html" class="brand">amélie</a>
+    <p>Repostería artesanal argentina · Reggio Emilia, Italia</p>
+    <div class="footer-links">
+      <a class="btn btn-caramelo" id="wa-link-footer" target="_blank" rel="noopener" href="#">Escribinos por WhatsApp</a>
+      <a class="btn btn-light" id="ig-link-footer" target="_blank" rel="noopener" href="#">Instagram</a>
+    </div>
+    <p>Hecho a mano · por encargo</p>
+    <p class="footer-legal"><a href="legal.html">Aviso legal y privacidad</a></p>
+  </div>
+</footer>
+
+<div class="ing-overlay" id="ing-overlay"></div>
+<div class="ing-modal" id="ing-modal">
+  <button class="ing-close" id="ing-close">✕</button>
+  <p class="ing-eyebrow">Ingredientes</p>
+  <h4 id="ing-title"></h4>
+  <p class="ing-text" id="ing-text"></p>
+  <p class="ing-allergens" id="ing-allergens"></p>
+</div>
+
+<div class="ing-overlay" id="field-error-overlay-2"></div>
+<div class="ing-modal" id="field-error-modal">
+  <button class="ing-close" id="field-error-close">✕</button>
+  <p class="ing-eyebrow">Atención</p>
+  <h4 id="field-error-title"></h4>
+  <p class="ing-text" id="field-error-intro"></p>
+  <ul id="field-error-list"></ul>
+</div>
+
+<button class="cart-fab" id="cart-fab" style="display:none">
+  <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+  <span>Tu pedido</span>
+  <span class="cart-count" id="cart-count">0</span>
+</button>
+
+<div class="cart-overlay" id="cart-overlay"></div>
+<aside class="cart-panel" id="cart-panel">
+  <div class="cart-head">
+    <h3>Tu pedido</h3>
+    <button class="cart-close" id="cart-close">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div id="cart-items-list"></div>
+
+    <div class="cart-form-wrap" id="cart-form-wrap">
+      <label class="cart-field">
+        <span>Nombre</span>
+        <input type="text" id="cart-name" placeholder="Tu nombre">
+      </label>
+      <label class="cart-field">
+        <span>Fecha de retiro o entrega</span>
+        <input type="date" id="cart-date">
+      </label>
+      <label class="cart-field">
+        <span>Modalidad</span>
+        <select id="cart-mode">
+          <option value="retiro_re">Retiro en Reggio Emilia</option>
+          <option value="retiro_pr">Retiro en Estación de Trenes Parma</option>
+          <option value="envio">Consulto envío a domicilio</option>
+        </select>
+      </label>
+      <label class="cart-field">
+        <span>Dirección o zona (si es envío)</span>
+        <input type="text" id="cart-address" placeholder="Calle, número, ciudad">
+      </label>
+      <label class="cart-field">
+        <span>Mensaje especial (opcional)</span>
+        <textarea id="cart-message" rows="2" placeholder="Alguna aclaración, alergias, dedicatoria..."></textarea>
+      </label>
+      <label class="cart-field">
+        <span>Email (opcional, para guardar tu pedido)</span>
+        <input type="email" id="cart-email" placeholder="tu@email.com">
+      </label>
+      <p class="cart-error" id="cart-error"></p>
+    </div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total</span><span id="cart-total">€0</span></div>
+    <button class="btn btn-caramelo" id="cart-send">Enviar pedido por WhatsApp</button>
+    <button class="btn btn-clear" id="cart-clear">Vaciar pedido</button>
+  </div>
+</aside>
+
+<script src="cart.js"></script>
+<script src="ingredients.js"></script>
+<script src="nav.js"></script>
+<script src="navidad.js"></script>
+</body>
+</html>

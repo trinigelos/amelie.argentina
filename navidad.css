@@ -1,0 +1,312 @@
+/* =========================================================
+   Caja de Navidad — navidad.html / natale.html
+   ========================================================= */
+:root{
+  --xmas-verde: #2F4A3C;
+  --xmas-verde-osc: #1F3529;
+  --xmas-verde-claro: #E6EDE7;
+}
+
+/* ---------- portada ---------- */
+.xmas-hero{
+  position:relative; overflow:hidden;
+  background-color: var(--xmas-verde);
+  background-image: repeating-linear-gradient(90deg, rgba(255,253,250,0.07) 0 4px, transparent 4px 22px);
+  color: var(--papel);
+  padding: 70px 0 64px;
+}
+.xmas-hero .wrap{ position:relative; z-index:1; }
+.xmas-hero .eyebrow{ color: #9CC2A6; }
+.xmas-hero h1{
+  font-family: var(--display); font-weight:800; text-transform:lowercase;
+  font-size: clamp(2.5rem, 8vw, 4.6rem); line-height:0.98; letter-spacing:-0.02em; margin: 0 0 18px; max-width: 12ch;
+}
+.xmas-hero-lead{ font-size: clamp(1rem, 2.2vw, 1.15rem); max-width: 540px; opacity:0.92; margin-bottom: 24px; }
+.xmas-chips{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom: 30px; }
+.xmas-chip{
+  border:1px solid rgba(255,253,250,0.35); border-radius:999px; padding: 7px 14px;
+  font-family: var(--mono); font-weight:500; font-size:0.66rem; letter-spacing:0.1em; text-transform:uppercase;
+}
+.xmas-hero .btn-light:hover{ background: var(--papel); color: var(--xmas-verde); }
+.xmas-hero-snow{ position:absolute; inset:0; pointer-events:none; }
+.xmas-hero-snow i{
+  position:absolute; top:-10px; border-radius:50%; background: var(--papel); opacity:0.35;
+  animation: xmas-fall linear infinite;
+}
+
+/* ---------- armado ---------- */
+.xmas{ padding: 56px 0 70px; }
+.xmas-grid{ display:grid; grid-template-columns: 1.08fr 1fr; gap: 48px; align-items:start; }
+
+/* botón sorpresa: grande y llamativo */
+.xmas-surprise{
+  position:relative; overflow:hidden; width:100%;
+  display:flex; align-items:center; gap:16px; text-align:left; cursor:pointer;
+  background: var(--borgona); color: var(--papel); border:none; border-radius:18px;
+  padding: 20px 22px; font-family: var(--body);
+  box-shadow: 0 14px 30px rgba(109,34,51,0.35), inset 0 -4px 0 rgba(0,0,0,0.18);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  animation: xmas-nudge 3.2s ease-in-out infinite;
+}
+.xmas-surprise::after{
+  content:""; position:absolute; top:0; bottom:0; left:-40%; width:30%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.28), transparent);
+  transform: skewX(-18deg); animation: xmas-shine 3.2s ease-in-out infinite;
+}
+.xmas-surprise:hover{ background: #7E2A3E; transform: translateY(-2px) scale(1.01); box-shadow: 0 18px 36px rgba(109,34,51,0.42), inset 0 -4px 0 rgba(0,0,0,0.18); animation:none; }
+.xmas-surprise:active{ transform: translateY(1px) scale(0.99); }
+.xmas-surprise.boom{ animation: xmas-boom .5s ease; }
+.xmas-surprise-icon{
+  flex-shrink:0; width:58px; height:58px; border-radius:50%; background: rgba(255,253,250,0.14);
+  display:flex; align-items:center; justify-content:center;
+}
+.xmas-surprise-icon svg{ width:32px; height:32px; fill:none; stroke: var(--papel); stroke-width:1.5; stroke-linejoin:round; }
+.xmas-surprise-txt{ flex:1; display:flex; flex-direction:column; gap:3px; }
+.xmas-surprise-txt b{ font-family: var(--display); font-weight:800; font-size: clamp(1.5rem, 3.4vw, 1.9rem); line-height:1; text-transform:lowercase; }
+.xmas-surprise-txt small{ font-size:0.86rem; opacity:0.88; line-height:1.35; }
+.xmas-surprise-arrow{ font-size:1.6rem; transition: transform .2s ease; }
+.xmas-surprise:hover .xmas-surprise-arrow{ transform: translateX(4px); }
+
+.xmas-or{
+  display:flex; align-items:center; gap:14px; margin: 22px 0 14px;
+  font-family: var(--mono); font-weight:500; font-size:0.66rem; letter-spacing:0.14em; text-transform:uppercase; color: var(--xmas-verde);
+}
+.xmas-or::before, .xmas-or::after{ content:""; flex:1; height:1px; background: rgba(42,31,34,0.15); }
+
+/* sabores */
+.xmas-flavors{ display:flex; flex-direction:column; gap:8px; }
+.xmas-flavor{
+  display:grid; grid-template-columns: 52px 1fr auto; gap:14px; align-items:center;
+  padding: 12px; border-radius:14px; background: var(--papel);
+  border:1.5px solid rgba(42,31,34,0.08); transition: border-color .2s ease, background .2s ease;
+}
+.xmas-flavor.on{ border-color: var(--xmas-verde); background: var(--xmas-verde-claro); }
+.xmas-swatch{ width:52px; display:block; }
+.xmas-flavor-info{ min-width:0; }
+.xmas-flavor-type{ display:block; font-family: var(--mono); font-weight:500; font-size:0.6rem; letter-spacing:0.1em; text-transform:uppercase; color: var(--borgona); }
+.xmas-flavor-name{ display:block; font-family: var(--display); font-weight:800; font-size:1.08rem; line-height:1.2; margin: 1px 0 3px; }
+.xmas-flavor-desc{ display:block; font-size:0.82rem; line-height:1.45; opacity:0.72; font-weight:300; }
+.xmas-qty{ display:flex; align-items:center; gap:4px; }
+.xmas-qty button{
+  width:38px; height:38px; border-radius:50%; cursor:pointer;
+  border:1px solid rgba(42,31,34,0.25); background: var(--papel); color: var(--tinta);
+  font-size:1.15rem; line-height:1; transition: all .15s ease; touch-action: manipulation;
+}
+.xmas-qty [data-plus]{ background: var(--xmas-verde); border-color: var(--xmas-verde); color: var(--papel); }
+.xmas-qty button:hover:not(:disabled){ background: var(--xmas-verde-osc); border-color: var(--xmas-verde-osc); color: var(--papel); }
+.xmas-qty button:disabled{ opacity:0.28; cursor:not-allowed; }
+.xmas-qty .n{ min-width:22px; text-align:center; font-family: var(--mono); font-weight:500; }
+
+/* ---------- la caja ---------- */
+.xmas-stage{ display:flex; flex-direction:column; align-items:center; gap:16px; }
+.xmas-box{
+  position:relative; width:100%; max-width: 460px;
+  background: repeating-linear-gradient(180deg, var(--xmas-verde) 0 20px, var(--papel) 20px 40px);
+  border-radius: 12px; padding: 30px 30px 74px;
+  box-shadow: 0 28px 50px rgba(31,53,41,0.25), 0 2px 0 rgba(0,0,0,0.05);
+  transition: transform .4s ease;
+}
+.xmas-box.full{ transform: rotate(-1.2deg); }
+.xmas-window{
+  background: var(--crema);
+  border-radius: 46px / 30px;
+  padding: 22px; display:flex; flex-wrap:wrap; justify-content:center; gap: 12px;
+  box-shadow: inset 0 3px 10px rgba(42,31,34,0.18), 0 0 0 5px var(--papel);
+}
+.xmas-slot{
+  width: calc((100% - 36px) / 4); aspect-ratio:1; border-radius:50%;
+  border: 1.5px dashed rgba(47,74,60,0.3);
+  display:flex; align-items:center; justify-content:center; padding:0; background:none; cursor:default;
+}
+.xmas-slot.filled{ border-color: transparent; cursor:pointer; }
+.xmas-slot.filled .alf{ width:100%; transition: transform .15s ease; }
+.xmas-slot.filled:hover .alf{ transform: scale(0.92) rotate(-6deg); }
+.xmas-slot .pop{ animation: xmas-pop .4s cubic-bezier(.3,1.6,.6,1) backwards; }
+.xmas-ghost{ position:fixed; z-index:200; pointer-events:none; margin:0; }
+
+.xmas-band{
+  position:absolute; left:0; right:0; bottom:16px;
+  background: var(--xmas-verde-osc); color: var(--papel);
+  padding: 9px 16px; display:flex; align-items:center; justify-content:center; gap:10px;
+  font-family: var(--display); font-weight:800; font-size:1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+}
+.xmas-band small{ font-family: var(--mono); font-weight:500; font-size:0.6rem; letter-spacing:0.14em; text-transform:uppercase; opacity:0.75; }
+.xmas-band svg{ width:18px; height:18px; flex-shrink:0; }
+.xmas-bow{
+  position:absolute; top:-30px; left:50%; width:88px; height:56px; margin-left:-44px;
+  opacity:0; transform: translateY(-14px) scale(0.6); transition: all .45s cubic-bezier(.3,1.6,.6,1);
+  pointer-events:none;
+}
+.xmas-box.full .xmas-bow{ opacity:1; transform:none; }
+
+.xmas-progress{ width:100%; max-width:460px; }
+.xmas-progress-bar{ height:6px; border-radius:999px; background: var(--crema-oscuro); overflow:hidden; }
+.xmas-progress-bar i{ display:block; height:100%; width:0; background: var(--xmas-verde); border-radius:999px; transition: width .3s ease; }
+.xmas-progress p{ margin:8px 0 0; text-align:center; font-family: var(--mono); font-weight:500; font-size:0.66rem; letter-spacing:0.12em; text-transform:uppercase; color: var(--xmas-verde); }
+
+.xmas-foot{
+  width:100%; max-width:460px;
+  display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  padding-top: 16px; border-top: 1px solid rgba(42,31,34,0.12);
+}
+.xmas-total .k{ display:block; font-family: var(--mono); font-weight:500; font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase; opacity:0.7; }
+.xmas-total .v{ font-family: var(--display); font-weight:800; font-size:1.7rem; }
+.xmas-add{ background: var(--xmas-verde); color: var(--papel); border-color: var(--xmas-verde); padding: 15px 24px; }
+.xmas-add:hover:not(:disabled){ background: var(--xmas-verde-osc); border-color: var(--xmas-verde-osc); }
+.xmas-hint{ width:100%; font-size:0.84rem; opacity:0.72; margin:0; }
+.xmas-link{
+  background:none; border:none; padding:0; cursor:pointer; color: var(--xmas-verde);
+  font-family: var(--mono); font-weight:500; font-size:0.64rem; letter-spacing:0.1em; text-transform:uppercase;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.xmas-link[hidden]{ display:none; }
+
+/* resumen flotante (solo celular, cuando la caja no se ve) */
+.xmas-mini{ display:none; }
+
+/* ---------- cómo funciona ---------- */
+.xmas-how{ background: var(--crema-oscuro); padding: 54px 0; }
+.xmas-how h2{ font-family: var(--display); font-weight:800; text-transform:lowercase; font-size: clamp(1.7rem, 4vw, 2.2rem); margin:0 0 24px; }
+.xmas-how-steps{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.xmas-how-steps .num{ font-family: var(--mono); font-weight:500; font-size:0.7rem; letter-spacing:0.14em; color: var(--xmas-verde); margin:0 0 4px; }
+.xmas-how-steps h4{ margin:0 0 6px; font-size:1.1rem; }
+.xmas-how-steps p{ font-size:0.9rem; opacity:0.78; margin:0; }
+
+/* ---------- alfajores dibujados (vista desde arriba) ---------- */
+.alf{
+  display:block; aspect-ratio:1; border-radius:50%; position:relative;
+  box-shadow: 0 3px 0 rgba(42,31,34,0.22), 0 6px 10px rgba(42,31,34,0.18);
+}
+.alf-bonobon{
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255,255,255,0.2), transparent 36%),
+    radial-gradient(circle, #C99A5B 1.4px, transparent 2px) 0 0 / 9px 9px,
+    radial-gradient(circle, #5C3727 0 70%, #462819 71%);
+}
+.alf-praline{
+  background:
+    radial-gradient(ellipse 13% 10% at 36% 34%, #D29A55 0 60%, transparent 64%),
+    radial-gradient(ellipse 12% 9% at 62% 44%, #B97B3A 0 60%, transparent 64%),
+    radial-gradient(ellipse 11% 9% at 44% 64%, #D29A55 0 60%, transparent 64%),
+    radial-gradient(ellipse 10% 8% at 66% 68%, #B97B3A 0 60%, transparent 64%),
+    radial-gradient(circle, #4A2C22 0 70%, #382018 71%);
+}
+.alf-nutella{
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255,255,255,0.14), transparent 34%),
+    radial-gradient(circle, #4B2E25 0 63%, #C68A4E 64% 71%, #4B2E25 72%);
+}
+.alf-brownierojo{
+  background:
+    repeating-linear-gradient(118deg, transparent 0 7px, rgba(178,40,72,0.75) 7px 9px),
+    radial-gradient(circle, #F6EEE1 0 70%, #E7D9C3 71%);
+}
+.alf-frutal{
+  background:
+    radial-gradient(circle at 38% 38%, #B8325A 0 7%, transparent 8%),
+    radial-gradient(circle at 62% 56%, #6E1A3A 0 6%, transparent 7%),
+    radial-gradient(circle at 60% 32%, #B8325A 0 5%, transparent 6%),
+    radial-gradient(circle at 40% 64%, #8E2C45 0 6%, transparent 7%),
+    radial-gradient(circle, #F6EEE1 0 70%, #E7D9C3 71%);
+}
+.alf-chocotorta{
+  background:
+    radial-gradient(circle, rgba(243,235,221,0.6) 0.8px, transparent 1.3px) 0 0 / 6px 6px,
+    radial-gradient(circle, #2E1D19 0 63%, #F3EBDD 64% 70%, #2E1D19 71%);
+}
+.alf-lemon{
+  background:
+    radial-gradient(circle, #E8C547 1.1px, transparent 1.7px) 1px 2px / 8px 8px,
+    radial-gradient(circle at 34% 30%, rgba(255,255,255,0.6), transparent 36%),
+    radial-gradient(circle, #F8F2E2 0 70%, #EADFC4 71%);
+  box-shadow: inset 0 0 0 3px #F0DA82, 0 3px 0 rgba(42,31,34,0.22), 0 6px 10px rgba(42,31,34,0.18);
+}
+.alf-maicena{
+  background:
+    radial-gradient(circle, #F2DFBA 0 52%, transparent 53%),
+    radial-gradient(circle, #C68A4E 0 60%, transparent 61%),
+    radial-gradient(circle, #fff 0.9px, transparent 1.4px) 0 0 / 5px 5px,
+    #F5EAD6;
+}
+.alf-mardel{
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255,255,255,0.22), transparent 38%),
+    radial-gradient(circle, #4A2C26 0 70%, #331E1A 71%);
+}
+.alf-blanco{
+  background:
+    repeating-linear-gradient(118deg, transparent 0 6px, rgba(198,138,78,0.45) 6px 8px),
+    radial-gradient(circle, #F6EEE1 0 70%, #E7D9C3 71%);
+}
+.alf-negro{
+  background:
+    radial-gradient(ellipse 22% 12% at 32% 38%, #6B4532 0 60%, transparent 62%),
+    radial-gradient(ellipse 18% 10% at 64% 62%, #22140F 0 60%, transparent 62%),
+    radial-gradient(circle at 34% 28%, rgba(255,255,255,0.16), transparent 34%),
+    radial-gradient(circle, #3A2219 0 70%, #2A1912 71%);
+}
+
+@keyframes xmas-pop{ from{ transform: scale(0.2); opacity:0; } to{ transform: scale(1); opacity:1; } }
+@keyframes xmas-fall{ to{ transform: translateY(700px); } }
+@keyframes xmas-shine{ 0%,60%{ left:-40%; } 100%{ left:130%; } }
+@keyframes xmas-nudge{ 0%,88%,100%{ transform:none; } 92%{ transform: rotate(-1.2deg) scale(1.02); } 96%{ transform: rotate(1.2deg) scale(1.02); } }
+@keyframes xmas-boom{ 0%{ transform: scale(1); } 40%{ transform: scale(0.95); } 70%{ transform: scale(1.04); } 100%{ transform: scale(1); } }
+
+/* ---------- tablet y celular ---------- */
+@media (max-width: 900px){
+  .xmas-grid{ display:flex; flex-direction:column; gap: 22px; }
+  .xmas-stage{ display:contents; }
+  .xmas-box{ order:1; max-width:420px; align-self:center; margin-top: 26px; padding: 18px 18px 60px; }
+  .xmas-window{ padding:14px; gap:9px; }
+  .xmas-slot{ width: calc((100% - 27px) / 4); }
+  .xmas-band{ bottom:13px; padding:7px 12px; font-size:0.92rem; }
+  .xmas-progress{ order:2; max-width:420px; align-self:center; }
+  .xmas-config{ order:3; }
+  .xmas-foot{ order:4; max-width:none; }
+  .xmas-how-steps{ grid-template-columns: 1fr; gap:16px; }
+
+  .xmas-mini{
+    position:fixed; left:50%; top: calc(var(--xmas-top, 70px) + 8px); z-index:45;
+    display:flex; align-items:center; gap:10px; cursor:pointer;
+    background: var(--xmas-verde); color: var(--papel); border:none; border-radius:999px;
+    padding: 7px 14px 7px 10px; box-shadow: 0 8px 20px rgba(31,53,41,0.3);
+    font-family: var(--mono); font-weight:500; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase;
+    opacity:0; pointer-events:none; transform: translate(-50%, -12px); transition: all .25s ease;
+  }
+  .xmas-mini.show.has{ opacity:1; pointer-events:auto; transform: translate(-50%, 0); }
+  .xmas-mini-dots{ display:flex; gap:3px; }
+  .xmas-mini-dots .alf, .xmas-mini-empty{ width:14px; height:14px; border-radius:50%; box-shadow:none; }
+  .xmas-mini-empty{ border:1px dashed rgba(255,253,250,0.5); }
+  .xmas-mini-see{ opacity:0.75; }
+}
+@media (max-width: 560px){
+  .xmas-hero{ padding: 48px 0 46px; }
+  .xmas{ padding: 34px 0 56px; }
+  .xmas-surprise{ padding: 16px; gap:12px; border-radius:16px; }
+  .xmas-surprise-icon{ width:48px; height:48px; }
+  .xmas-surprise-icon svg{ width:26px; height:26px; }
+  .xmas-surprise-txt small{ font-size:0.8rem; }
+  .xmas-flavor{ grid-template-columns: 44px 1fr; gap: 10px 12px; padding: 12px; }
+  .xmas-swatch{ width:44px; align-self:start; }
+  .xmas-qty{ grid-column: 2; justify-self:start; }
+  .xmas-flavor-desc{ font-size:0.8rem; }
+  .xmas-foot .xmas-add{ width:100%; justify-content:center; }
+  .xmas-mini-see{ display:none; }
+}
+@media (prefers-reduced-motion: reduce){
+  .xmas-slot .pop, .xmas-hero-snow i, .xmas-surprise, .xmas-surprise::after{ animation:none; }
+}
+
+/* aviso de alérgenos */
+.xmas-allergy{
+  margin: 16px 0 0; padding: 12px 14px 12px 40px; position:relative;
+  background: #FBF3E6; border:1px solid rgba(109,34,51,0.18); border-radius:12px;
+  font-size:0.84rem; line-height:1.5; color: var(--tinta);
+}
+.xmas-allergy::before{
+  content:"!"; position:absolute; left:12px; top:12px; width:18px; height:18px; border-radius:50%;
+  background: var(--borgona); color: var(--papel); font-family: var(--display); font-weight:800; font-size:0.72rem;
+  display:flex; align-items:center; justify-content:center;
+}
+.xmas-allergy b{ font-weight:500; color: var(--borgona); }
