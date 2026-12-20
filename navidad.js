@@ -5,7 +5,7 @@
 
   // ---- configuración (editar acá) ----
   const BOX = { slots: 7, price: 20 };
-  const SURPRISE = ['bonobon','nutella','brownierojo','frutal','praline','chocotorta','lemon'];
+  const SURPRISE = ['bonobon','nutella','brownierojo','frutal','praline','chocotorta','maicena'];
   // type: línea chiquita arriba del nombre (solo cuando el nombre no dice qué alfajor es)
   const FLAVORS = [
     { id:'bonobon', cls:'alf-bonobon',
@@ -26,9 +26,6 @@
     { id:'chocotorta', cls:'alf-chocotorta',
       es:{ name:'Alfajor Chocotorta', short:'Chocotorta', desc:'La torta más argentina, hecha alfajor: tapas de Chocolinas, café, dulce de leche y queso crema.' },
       it:{ name:'Alfajor Chocotorta', short:'Chocotorta', desc:'La torta più argentina che ci sia, in versione alfajor: biscotti al cioccolato Chocolinas, caffè, dulce de leche e formaggio cremoso.' } },
-    { id:'lemon', cls:'alf-lemon',
-      es:{ name:'Alfajor Lemon', short:'Lemon', desc:'Ganache de limón fresca y bien cítrica, envuelta en un baño de chocolate blanco.' },
-      it:{ name:'Alfajor al Limone', short:'Limone', desc:'Ganache al limone fresca e agrumata, avvolta in una copertura di cioccolato bianco.' } },
     { id:'maicena', cls:'alf-maicena',
       es:{ name:'Alfajor Maicena', short:'Maicena', desc:'El clásico de siempre en formato grande: tapas de maicena que se deshacen, dulce de leche y coco rallado.' },
       it:{ name:'Alfajor di Maicena', short:'Maicena', desc:'Il classico di sempre in formato grande: biscotti di maicena che si sciolgono in bocca, dulce de leche e cocco.' } },
